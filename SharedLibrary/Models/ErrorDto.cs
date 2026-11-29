@@ -11,10 +11,10 @@
         {
             Errors = new List<string>();
         }
-        public ErrorDto(string error, bool isShow)
+        public ErrorDto(string error, bool isShow) : this()
         {
             Errors.Add(error);
-            isShow = true;
+            IsShow = isShow;
         }
         public ErrorDto(List<string> errors, bool isShow)
         {

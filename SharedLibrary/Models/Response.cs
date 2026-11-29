@@ -4,9 +4,9 @@ namespace SharedLibrary.Models
 {
     public class Response<T> where T : class
     {
-        public T Data { get; private set; }
+        public T? Data { get; private set; }
         public int StatusCode { get; private set; }
-        public ErrorDto Error { get; private set; }
+        public ErrorDto? Error { get; private set; }
         // Kendi ic yapida basarili olup olmadigini kontrol etmek icin bir property ekledik. Eger Error null ise basarili demektir.
         [JsonIgnore]
         public bool IsSuccessful { get; private set; }
@@ -17,7 +17,7 @@ namespace SharedLibrary.Models
         }
         public static Response<T> Success(int statusCode)
         {
-            return new Response<T> { Data = default!, StatusCode = statusCode, IsSuccessful = true };
+            return new Response<T> { StatusCode = statusCode, IsSuccessful = true };
         }
 
         public static Response<T> Fail(ErrorDto error, int statusCode)
