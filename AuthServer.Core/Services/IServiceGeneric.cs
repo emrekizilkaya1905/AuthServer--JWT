@@ -11,10 +11,10 @@ namespace AuthServer.Core.Services
 
         Task<Response<IEnumerable<TDto>>> Where(Expression<Func<TEntity, bool>> predicate);
 
-        Task AddAsync(TEntity entity);
+        Task<Response<TDto>> AddAsync(TDto entity);
         // Bir entity silenene kadar statei delete olarak isaretler. Ondan dolayi asenkron metodu yoktur.
         // Savechange cagrilirna kadar entity silinmez. Savechange cagirilinca entity silinir.
-        Task<Response<NoDataDto>> Remove(TEntity entity);
-        Task<Response<NoDataDto>> Update(TEntity entity);
+        Task<Response<NoDataDto>> Remove(int id);
+        Task<Response<NoDataDto>> Update(TDto entity, int id);
     }
 }
