@@ -1,4 +1,4 @@
-﻿using SharedLibrary.Models;
+﻿using SharedLibrary.Dtos;
 using System.Linq.Expressions;
 
 namespace AuthServer.Core.Services

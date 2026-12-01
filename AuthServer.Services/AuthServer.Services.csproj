@@ -14,4 +14,8 @@
     <ProjectReference Include="..\AuthServer.Data\AuthServer.Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Mds\" />
+  </ItemGroup>
+
 </Project>

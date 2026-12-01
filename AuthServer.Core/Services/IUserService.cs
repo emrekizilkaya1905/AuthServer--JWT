@@ -1,5 +1,5 @@
 ﻿using AuthServer.Core.Dtos;
-using SharedLibrary.Models;
+using SharedLibrary.Dtos;
 
 namespace AuthServer.Core.Services
 {

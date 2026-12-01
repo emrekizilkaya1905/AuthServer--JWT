@@ -1,4 +1,4 @@
-﻿namespace SharedLibrary.Models
+﻿namespace SharedLibrary.Dtos
 {
     public class NoDataDto
     {

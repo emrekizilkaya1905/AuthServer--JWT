@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace SharedLibrary.Models
+namespace SharedLibrary.Dtos
 {
     public class Response<T> where T : class
     {

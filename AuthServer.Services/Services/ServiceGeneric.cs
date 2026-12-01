@@ -2,7 +2,7 @@
 using AuthServer.Core.Services;
 using AuthServer.Core.UnitOfWork;
 using Microsoft.EntityFrameworkCore;
-using SharedLibrary.Models;
+using SharedLibrary.Dtos;
 using System.Linq.Expressions;
 
 namespace AuthServer.Services
