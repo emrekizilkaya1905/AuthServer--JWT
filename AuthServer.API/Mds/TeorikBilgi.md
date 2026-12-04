@@ -76,4 +76,3 @@ Eger auth server refresh tokeni dogrularsa yeni bir access token veriyor.
 Hem access hem refresh token omru biterse kullaniciyi login ekranina gonderiyoruz.
 Refresh tokeni databasete kaydedecegiz ve omru de kaydecegiz.
 Access tokeni veri tabaninda tutamayiz.
-

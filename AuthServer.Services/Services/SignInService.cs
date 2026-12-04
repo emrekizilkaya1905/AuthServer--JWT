@@ -3,7 +3,7 @@ using System.Text;
 
 namespace AuthServer.Services.Services
 {
-    internal static class SignInService
+    public static class SignInService
     {
         public static SecurityKey GetSymmetricSecurityKey(string securityKey)
         {
