@@ -1,7 +1,7 @@
-﻿using Microsoft.IdentityModel.Tokens;
+using Microsoft.IdentityModel.Tokens;
 using System.Text;
 
-namespace AuthServer.Services.Services
+namespace SharedLibrary.Services
 {
     public static class SignInService
     {

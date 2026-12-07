@@ -1,18 +1,16 @@
-﻿using AuthServer.Core.Services;
-using AuthServer.Services.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using SharedLibrary.Configuration;
+using SharedLibrary.Services;
 
-namespace AuthServer.API.Extensions;
+namespace SharedLibrary.Extensions;
 
-public static class TokenExtensions
+public static class CustomTokenAuth
 {
-    public static void AddAuthServerToken(this IServiceCollection services, IConfiguration configuration)
+    public static void AddCustomTokenAuth(this IServiceCollection services, IConfiguration configuration, CustomTokenOptions tokenOptions)
     {
-        services.AddScoped<ITokenService, TokenService>();
-        services.Configure<CustomTokenOptions>(configuration.GetSection("TokenOption"));
-
         services.AddAuthentication(options =>
         {
             // Isteğin kimliğini belirlemek için varsayılan olarak JWT Bearer mekanizmasını kullanır.
@@ -24,12 +22,11 @@ public static class TokenExtensions
         }).AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
         {
             // Token Dogrulama Islemleri
-            var tokenOptions = configuration.GetRequiredSection("TokenOption").Get<CustomTokenOptions>()
-                ?? throw new InvalidOperationException("TokenOption configuration is missing.");
+          
             options.TokenValidationParameters = new TokenValidationParameters
             {
                 ValidIssuer = tokenOptions.Issuer,
-                ValidAudience = "www.authserver.com",
+                ValidAudience = tokenOptions.Audience[0],
                 IssuerSigningKey = SignInService.GetSymmetricSecurityKey(tokenOptions.SecurityKey),
                 ValidateLifetime = true,
                 ValidateIssuerSigningKey = true,
