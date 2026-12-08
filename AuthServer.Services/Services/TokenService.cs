@@ -33,8 +33,9 @@ namespace AuthServer.Services.Services
             return Convert.ToBase64String(numberByte);
         }
 
-        private IEnumerable<Claim>GetClaim(UserApp userApp, List<string> audiences)
+        private async Task<IEnumerable<Claim>> GetClaim(UserApp userApp, List<string> audiences)
         {
+            var userRoles = await _userManager.GetRolesAsync(userApp);
             var userList = new List<Claim>
             {
                 // Buradaki sabitler önemli yoksa identity server tarafında hata alırız. ClaimTypes.NameIdentifier yerine JwtRegisteredClaimNames.Sub de kullanılabilir.
@@ -46,6 +47,7 @@ namespace AuthServer.Services.Services
             };
             // Audiences claimleri ekleniyor. Token olusturulurken audience claimleri payloada eklenecek.
             userList.AddRange(audiences.Select(x => new Claim(JwtRegisteredClaimNames.Aud, x)));
+            userList.AddRange(userRoles.Select(x => new Claim(ClaimTypes.Role, x)));
             return userList;
         }
         public TokenDto CreateToken(UserApp userApp)
@@ -60,7 +62,7 @@ namespace AuthServer.Services.Services
                 issuer: _tokenOptions.Issuer,
                 expires: accessTokenExpiration,
                 notBefore: DateTime.Now,
-                claims: GetClaim(userApp, _tokenOptions.Audience),
+                claims: GetClaim(userApp, _tokenOptions.Audience).Result,
                 signingCredentials: signingCredentials
             );
             var handler = new JwtSecurityTokenHandler();

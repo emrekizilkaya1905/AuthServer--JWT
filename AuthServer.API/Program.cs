@@ -27,6 +27,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "AuthServer API v1"));
 }
+app.UseCustomException();
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
