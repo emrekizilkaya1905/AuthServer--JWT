@@ -41,6 +41,7 @@ public static class ServiceCollectionExtensions
         services.Configure<List<Client>>(configuration.GetSection("Clients"));
         services.AddFluentValidationAutoValidation();
         services.AddValidatorsFromAssemblyContaining<CreateUserValidator>();
+        services.UseCustomValidationResponse();
 
     }
 }
