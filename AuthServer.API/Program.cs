@@ -1,6 +1,9 @@
 using AuthServer.API.Extensions;
+using AuthServer.API.Validations;
 using AuthServer.Core.Services;
 using AuthServer.Services.Services;
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using SharedLibrary.Configuration;
 using SharedLibrary.Extensions;
 
@@ -13,6 +16,9 @@ var tokenOptions = builder.Configuration.GetRequiredSection("TokenOption").Get<C
     ?? throw new InvalidOperationException("TokenOption configuration is missing.");
 builder.Services.AddCustomTokenAuth(builder.Configuration, tokenOptions);
 
+builder.Services.AddControllers();
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -21,7 +27,6 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "AuthServer API v1"));
 }
-
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
