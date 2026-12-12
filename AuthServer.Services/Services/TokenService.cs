@@ -43,7 +43,9 @@ namespace AuthServer.Services.Services
                 new Claim(ClaimTypes.NameIdentifier,userApp.Id),
                 new Claim(JwtRegisteredClaimNames.Email,userApp.Email!),
                 new Claim(ClaimTypes.Name,userApp.UserName!),
-                new Claim(JwtRegisteredClaimNames.Jti,Guid.NewGuid().ToString())
+                new Claim(JwtRegisteredClaimNames.Jti,Guid.NewGuid().ToString()),
+                new Claim("city",userApp.City!),
+                new Claim("birthDate",userApp.BirthDate.ToShortDateString())
             };
             // Audiences claimleri ekleniyor. Token olusturulurken audience claimleri payloada eklenecek.
             userList.AddRange(audiences.Select(x => new Claim(JwtRegisteredClaimNames.Aud, x)));

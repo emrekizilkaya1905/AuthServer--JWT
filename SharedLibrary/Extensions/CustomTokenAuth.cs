@@ -9,7 +9,7 @@ namespace SharedLibrary.Extensions;
 
 public static class CustomTokenAuth
 {
-    public static void AddCustomTokenAuth(this IServiceCollection services, IConfiguration configuration, CustomTokenOptions tokenOptions)
+    public static void AddCustomTokenAuth(this IServiceCollection services,  CustomTokenOptions tokenOptions)
     {
         services.AddAuthentication(options =>
         {

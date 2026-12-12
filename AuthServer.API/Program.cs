@@ -1,4 +1,4 @@
-using AuthServer.API.Extensions;
+﻿using AuthServer.API.Extensions;
 using AuthServer.API.Validations;
 using AuthServer.Core.Services;
 using AuthServer.Services.Services;
@@ -14,7 +14,7 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.Configure<CustomTokenOptions>(builder.Configuration.GetSection("TokenOption"));
 var tokenOptions = builder.Configuration.GetRequiredSection("TokenOption").Get<CustomTokenOptions>()
     ?? throw new InvalidOperationException("TokenOption configuration is missing.");
-builder.Services.AddCustomTokenAuth(builder.Configuration, tokenOptions);
+builder.Services.AddCustomTokenAuth(tokenOptions);
 
 builder.Services.AddControllers();
 

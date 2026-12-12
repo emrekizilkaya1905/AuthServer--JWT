@@ -24,7 +24,7 @@ namespace SharedLibrary.Extensions
                     if (errorFeature != null)
                     {
                         var ex = errorFeature.Error;
-                        ErrorDto errorDto = null;
+                        ErrorDto errorDto;
                         if (ex is CustomException   )
                         {
                             errorDto = new ErrorDto(ex.Message, true);

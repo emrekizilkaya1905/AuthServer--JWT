@@ -1,4 +1,4 @@
-using SharedLibrary.Configuration;
+﻿using SharedLibrary.Configuration;
 using SharedLibrary.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,7 +11,7 @@ builder.Services.AddBearerOpenApi();
 builder.Services.Configure<CustomTokenOptions>(builder.Configuration.GetSection("TokenOption"));
 var tokenOptions = builder.Configuration.GetRequiredSection("TokenOption").Get<CustomTokenOptions>()
     ?? throw new InvalidOperationException("TokenOption configuration is missing.");
-builder.Services.AddCustomTokenAuth(builder.Configuration, tokenOptions);
+builder.Services.AddCustomTokenAuth(tokenOptions);
 
 var app = builder.Build();
 

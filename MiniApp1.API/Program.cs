@@ -11,7 +11,12 @@ builder.Services.AddBearerOpenApi();
 builder.Services.Configure<CustomTokenOptions>(builder.Configuration.GetSection("TokenOption"));
 var tokenOptions = builder.Configuration.GetRequiredSection("TokenOption").Get<CustomTokenOptions>()
               ?? throw new InvalidOperationException("TokenOption configuration is missing.");
-builder.Services.AddCustomTokenAuth(builder.Configuration, tokenOptions);
+builder.Services.AddCustomTokenAuth(tokenOptions);
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AnkaraPolicy", policy => policy.RequireClaim("city", "Ankara"));
+  
+});
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
